@@ -1,0 +1,259 @@
+/* --- RESET E STRUTTURA --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#matrixCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+/* --- POPUP ORIGINALE (Più grande e leggibile) --- */
+.content-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    background: #000;
+    border: 2px solid #00ff00; /* Bordo leggermente più spesso */
+    padding: 50px;
+    text-align: center;
+    color: #00ff00;
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+    width: 450px; /* Aumentato da 350px */
+    max-width: 90%;
+}
+
+.content-overlay h1 {
+    font-size: 2.2rem; /* Più grande */
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.content-overlay p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.btn-ritorno {
+    background: #000;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 15px 40px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+/* --- INTERFACCIA RIVELATA --- */
+.main-interface {
+    display: none;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-container {
+    max-width: 1100px; /* Allargato per dare respiro alle card */
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Più spazio tra le card */
+    width: 100%;
+}
+
+/* --- STILE CARD (Inlarget) --- */
+.card {
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #00ff00;
+    width: 280px;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00ff00;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none; /* Rimuove la sottolineatura del link */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Zoom fluido */
+    cursor: pointer;
+}
+
+/* EFFETTO ZOOM AL PASSAGGIO DEL MOUSE */
+.card:hover {
+    transform: scale(1.1); /* Zoom del 10% */
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+    background: rgba(0, 40, 0, 0.9);
+    z-index: 20; /* Si assicura che la card zoomata stia sopra le altre */
+}
+
+/* --- QUARTA CARD (LARGA + GLITCH) --- */
+.card-wide {
+    width: 100%;
+    max-width: 900px;
+    height: 100px;
+    margin: 0 auto;
+    border: 2px solid #ff00ff;
+    color: #ff00ff;
+    font-size: 1.5rem;
+}
+
+/* ANIMAZIONE GLITCH PER LA QUARTA CARD */
+.card-glitch {
+    position: relative;
+    animation: glitch-border 2s infinite;
+}
+
+.card-glitch:hover {
+    border-color: #00ffff;
+    color: #00ffff;
+    transform: scale(1.05); /* Zoom leggermente minore per la card larga */
+}
+
+@keyframes glitch-border {
+    0% { border-color: #ff00ff; box-shadow: 0 0 5px #ff00ff; }
+    5% { border-color: #00ffff; box-shadow: -2px 0 15px #00ffff; }
+    10% { border-color: #ff00ff; box-shadow: 2px 0 15px #ff00ff; }
+    15% { transform: translate(-2px, 1px); }
+    16% { transform: translate(0); }
+    95% { border-color: #ff00ff; }
+    100% { border-color: #ff00ff; }
+}
+
+/* Colore diverso quando passi sopra la card glitch */
+.card-glitch:hover {
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.7);
+}
+
+/* --- TESTI HEADER --- */
+.main-header {
+    margin-bottom: 50px;
+}
+
+.site-title {
+    color: #fff;
+    font-size: 5rem; /* Titolo imponente */
+    letter-spacing: 25px;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.site-description {
+    color: #00ff00;
+    font-size: 1.4rem;
+    opacity: 0.9;
+    margin-top: 10px;
+    letter-spacing: 3px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .site-title { font-size: 2.5rem; letter-spacing: 10px; }
+    .card { width: 200px; height: 280px; }
+    .card-wide { max-width: 630px; }
+}
+
+.glass-container {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05); /* Sfondo bianco quasi trasparente */
+    backdrop-filter: blur(15px); /* Sfocatura sfondo (Effetto Satinato) */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 50px;
+    max-width: 800px;
+    width: 85%;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    text-align: center;
+    color: #fff;
+    margin: auto; /* Centra orizzontalmente */
+    animation: slideUp 1s ease-out;
+}
+
+.page-title {
+    font-size: 3rem;
+    letter-spacing: 10px;
+    color: #0f0; /* Titolo in verde per richiamare Matrix */
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.divider {
+    height: 1px;
+    width: 100px;
+    background: #0f0;
+    margin: 20px auto;
+}
+
+.content-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.content-text p {
+    margin-bottom: 30px;
+}
+
+/* Animazione comparsa riquadro */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Assicurati che body sia un flex container per centrare il vetro */
+.matrix-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.audio-start-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    color: #0f0;
+    border: 1px solid #0f0;
+    padding: 12px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+.audio-start-btn:hover {
+    background: #0f0;
+    color: #000;
+    box-shadow: 0 0 20px #0f0;
+    transform: scale(1.05);
+}

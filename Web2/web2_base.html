@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Essere Umano</title>
+    <link rel="stylesheet" href="web2_style.css">
+</head>
+
+<body>
+
+    <div class="bottom-glow"></div>
+
+    <div class="wind-container">
+    <div class="puff p1"></div>
+    <div class="puff p2"></div>
+    <div class="puff p3"></div>
+    <div class="puff p4"></div>
+    <div class="puff p5"></div>
+    <div class="puff p6"></div>
+    <div class="puff p7"></div>
+    <div class="puff p8"></div>
+    </div>
+
+    <header>
+        <h1>Che cosa significa essere umano?</h1>
+    </header>
+
+    <section class="introduzione">
+    <p> Indagare l'essenza dell'umano significa abitare la soglia tra il finito e l'infinito.
+        In questo spazio, la filosofia non cerca risposte definitive, ma traccia percorsi:
+        dal dubbio metodico alla profondità dell'esistenza, ogni pensatore aggiunge un tassello
+        al mosaico di ciò che siamo, tra ragione, spirito e mistero.
+    </p>
+
+    </section>
+    <main class="container-centrale">
+        <div class="layout-verticale">
+        <div class="grid-quadrata">
+            <a href="web2_pascal.html" class="card-link">
+            <div class="card">
+                <img src="Pascal.jpg" alt="Filosofo 1">
+                <div class="card-text">Pascal</div>
+            </div>
+            </a>
+            <a href="web2_cartesio.html" class="card-link">
+            <div class="card">
+                <img src="Cartesio.webp" alt="Filosofo 2">
+                <div class="card-text">Cartesio</div>
+            </div>
+            </a>
+            <a href="web2_spinoza.html" class="card-link">
+            <div class="card">
+                <img src="spinoza.jpg" alt="Filosofo 3">
+                <div class="card-text">Spinoza</div>
+            </div>
+            </a>
+            <a href="web2_hume.html" class="card-link">
+            <div class="card">
+                <img src="hume.jpg" alt="Filosofo 4">
+                <div class="card-text">Hume</div>
+            </div>
+            </a>
+        </div>
+            <div class="card-centrale-extra">
+            <div class="card" id="trigger-glitch">
+                <div class="card-text">Accesso</div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <div id="glitch-overlay"></div>
+
+    <script src="web2_script.js"></script>
+
+    <div class="overlay-glitch" id="modal-glitch">
+    <div class="popup-glitch">
+        <h2 data-text="ACCESSO NEGATO">ACCESSO NEGATO</h2>
+        <p>Stai tentando di visualizzare una sezione non conforme alla realtà lineare. Non sarà possibile tornare indietro. Confermare il trasferimento?</p>
+        
+        <div class="glitch-buttons">
+            <button class="btn-glitch confirm" onclick="location.href='web2_matrix.html'">SÌ</button>
+            <button class="btn-glitch cancel" id="close-glitch">NO</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

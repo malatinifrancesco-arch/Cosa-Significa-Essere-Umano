@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Oltre l'Umano | La Realtà</title>
+    <link rel="stylesheet" href="web2_mstyle.css">
+</head>
+<body class="matrix-body">
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="content-overlay" id="matrix-popup">
+        <h1 class="glitch-text">ACCESSO RILEVATO</h1>
+        <p>Hai squarciato il velo della percezione.</p><p>Ciò che chiamavi "essere umano" è solo un'interfaccia.</p><p>Qui, osserverai la realtà.</p>
+        <button type="button" class="btn-ritorno" onclick="rivelaTutto()">PROCEDI</button>
+    </div>
+
+    <main class="main-interface" id="interfaccia-principale">
+        <header class="main-header">
+            <h1 class="site-title">L'ESSERE UMANO</h1>
+        </header>
+
+        <div class="card-container">
+    <div class="cards-row">
+        <a href="web2_dipendenza.html" class="card">MODULO_01_DIPENDENZA</a>
+        <a href="web2_egoismo.html" class="card">MODULO_02_EGOISMO</a>
+        <a href="web2_violenza.html" class="card">MODULO_03_VIOLENZA</a>
+    </div>
+    
+    <a href="web2l.html" class="card card-wide card-glitch" data-text="SISTEMA_CENTRALE">
+        L'UMANO
+    </a>
+</div>
+
+    <script>
+        function rivelaTutto() {
+            document.getElementById("matrix-popup").style.display = "none";
+            document.getElementById("interfaccia-principale").style.display = "flex";
+        }
+
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブプ';
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+        const rainDrops = Array(columns).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(draw, 30);
+    </script>
+</body>
+</html>

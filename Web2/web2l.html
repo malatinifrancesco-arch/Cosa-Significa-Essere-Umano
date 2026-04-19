@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modulo | Oltre l'Umano</title>
+    <link rel="stylesheet" href="web2_mstyle.css">
+</head>
+<body class="matrix-body">
+
+    <canvas id="matrixCanvas"></canvas>
+    <div class="glass-container">
+        <header class="page-header">
+        <h1 class="page-title">L'ESSERE UMANO PER LA 4L</h1>
+        <div class="divider"></div>
+    </header>
+
+        <a href="web2_matrix.html" class="btn-ritorno">TORNA ALLA SORGENTE</a>
+        </section>
+    </div>
+<script>
+        // Codice Matrix Canvas (lo stesso della pagina principale)
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブプ';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array.from({ length: columns }).fill(1);
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+        setInterval(draw, 30);
+        const audio = document.getElementById("bgAudio");
+        const audioIcon = document.getElementById("audio-icon");
+
+        function startAudio(element) {
+    const audio = document.getElementById("bgAudio");
+    audio.play();
+    
+    // Opzione A: Nascondi il tasto dopo il click per pulizia
+    element.style.display = "none";
+    
+    // Opzione B: Se preferisci che resti ma cambi aspetto:
+    // element.innerHTML = "🔊 AUDIO ACTIVE";
+    // element.style.borderColor = "#0f0";
+}
+    </script>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Modulo | Oltre l'Umano</title>
+    <link rel="stylesheet" href="web2_mstyle.css">
+</head>
+<body class="matrix-body">
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <audio id="bgAudio">
+    <source src="davide.ogg" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-start-btn" onclick="startAudio(this)">
+    ▶ PLAY SYSTEM AUDIO
+    </div>
+
+
+    <div class="glass-container">
+    <header class="page-header">
+        <h1 class="page-title">LA VERA NATURA</h1>
+        <div class="divider"></div>
+    </header>
+
+        <section class="content-text">
+            <p>
+                Smettiamola di mentire a noi stessi con la favola del 'cuore d'oro' o del sacrificio disinteressato. La realtà è molto più cinica: l'essere umano è un animale programmato per un unico scopo: se stesso.
+Ogni nostra azione, anche la più nobile in apparenza, è solo una strategia di sopravvivenza o di gratificazione. Quando fate una donazione, non lo fate per l’altro; lo fate per comprare il silenzio della vostra coscienza o per acquistare, a buon mercato, l'immagine della 'brava persona' allo specchio. L'altruismo non esiste: è solo egoismo con un miglior ufficio stampa.
+Guardate i vostri legami: chiamate 'amore' quello che spesso è solo il bisogno di non restare soli o il desiderio di possedere l'attenzione di qualcuno. Chiamate 'amicizia' uno scambio di favori reciproci che dura finché il bilancio è in attivo. Siamo mercanti che barattano emozioni per non affogare nel vuoto.
+Questa visione vi spaventa? Dovrebbe. Perché se l'egoismo è il nostro unico motore, allora la società non è una comunità, ma un teatro di maschere dove ognuno cerca di sbranare il pezzo più grande della torta senza farsi scoprire.
+Non siamo angeli caduti, siamo predatori sofisticati che hanno imparato a usare le parole 'etica' e 'solidarietà' per nascondere i nostri veri pensieri.
+
+            </p>
+            <a href="web2_matrix.html" class="btn-ritorno">TORNA ALLA SORGENTE</a>
+        </section>
+    </div>
+
+    <script>
+        // Codice Matrix Canvas (lo stesso della pagina principale)
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブプ';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array.from({ length: columns }).fill(1);
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+        setInterval(draw, 30);
+        const audio = document.getElementById("bgAudio");
+        const audioIcon = document.getElementById("audio-icon");
+
+        function startAudio(element) {
+    const audio = document.getElementById("bgAudio");
+    audio.play();
+    
+    // Opzione A: Nascondi il tasto dopo il click per pulizia
+    element.style.display = "none";
+    
+    // Opzione B: Se preferisci che resti ma cambi aspetto:
+    // element.innerHTML = "🔊 AUDIO ACTIVE";
+    // element.style.borderColor = "#0f0";
+}
+    </script>
+</body>
+</html>

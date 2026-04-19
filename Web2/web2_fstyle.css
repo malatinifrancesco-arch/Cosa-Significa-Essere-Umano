@@ -1,0 +1,169 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #F5F3FF 0%, #E0E7FF 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #1a1a1a;
+}
+
+/* --- SFONDO ANIMATO (Luce e Nuvole) --- */
+.bottom-glow {
+    position: fixed;
+    /* Spostata più in basso per contenere l'altezza visibile */
+    bottom: -650px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150vw; /* Leggermente meno larga per non disperdere troppo */
+    height: 1000px;
+   
+    /* Gradiente con opacità ridotta: 0.6 per il centro, 0.2 per l'alone */
+    background:
+        radial-gradient(circle at center, rgba(75, 0, 130, 0.5) 0%, transparent 30%),
+        radial-gradient(circle at center, rgba(75, 0, 130, 0.2) 0%, rgba(124, 58, 237, 0.05) 40%, transparent 70%);
+   
+    z-index: 2;
+    pointer-events: none;
+    filter: blur(80px); /* Blur bilanciato per non far "volare" troppo il colore */
+   
+    /* Animazione a 7s con escursione ridotta */
+    animation: respiroContenuto 7s ease-in-out infinite alternate;
+}
+@keyframes respiroContenuto {
+    0% {
+        opacity: 0.2;
+        /* Parte molto schiacciata verso il fondo */
+        transform: translateX(-50%) scale(0.9) translateY(40px);
+    }
+    100% {
+        opacity: 0.7; /* Meno intensa del precedente 0.9 */
+        /* Sale pochissimo e si espande meno (max 1.05 invece di 1.1) */
+        transform: translateX(-50%) scale(1.05) translateY(0px);
+    }
+}
+.wind-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.puff {
+    position: absolute;
+    border-radius: 50%;
+    /* Sfocatura leggermente ridotta per renderle più "solide" */
+    filter: blur(35px);
+    /* Opacità aumentata per renderle più percepibili */
+    opacity: 0.55;
+}
+/* --- CONFIGURAZIONE DEGLI 8 SOFFI --- */
+/* Nuvolette che vanno a DESTRA */
+.p1 { width: 220px; height: 110px; background: rgba(124, 58, 237, 0.4); top: 10%; left: -300px; animation: ventoDestra 14s linear infinite; }
+.p3 { width: 180px; height: 90px;  background: rgba(139, 92, 246, 0.35); top: 75%; left: -300px; animation: ventoDestra 18s linear infinite; animation-delay: 2s; }
+.p5 { width: 250px; height: 120px; background: rgba(196, 181, 253, 0.45); top: 60%; left: -300px; animation: ventoDestra 12s linear infinite; animation-delay: 4s; }
+.p7 { width: 150px; height: 75px;  background: rgba(124, 58, 237, 0.3); top: 40%; left: -300px; animation: ventoDestra 20s linear infinite; animation-delay: 1s; }
+/* Nuvolette che vanno a SINISTRA */
+.p2 { width: 200px; height: 100px; background: rgba(59, 130, 246, 0.3); top: 45%; right: -300px; animation: ventoSinistra 16s linear infinite; }
+.p4 { width: 280px; height: 140px; background: rgba(30, 64, 175, 0.2); top: 25%; right: -300px; animation: ventoSinistra 22s linear infinite; animation-delay: 3s; }
+.p6 { width: 190px; height: 95px;  background: rgba(59, 130, 246, 0.25); top: 85%; right: -300px; animation: ventoSinistra 19s linear infinite; animation-delay: 5s; }
+.p8 { width: 210px; height: 105px; background: rgba(139, 92, 246, 0.3); top: 15%; right: -300px; animation: ventoSinistra 25s linear infinite; animation-delay: 7s; }
+@keyframes ventoDestra {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 600px)); }
+}
+@keyframes ventoSinistra {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-100vw - 600px)); }
+}
+/* --- IL RIQUADRO SATINATO (GLASSMORPHISM) --- */
+.pagina-filosofo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.glass-container {
+    background: rgba(255, 255, 255, 0.25); /* Trasparenza */
+    backdrop-filter: blur(20px);           /* EFFETTO SATINATO */
+    -webkit-backdrop-filter: blur(20px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;                   /* Angoli arrotondati */
+    
+    max-width: 850px;
+    width: 100%;
+    padding: 50px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.glass-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Immagine circolare con bordo */
+.profile-image {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+/* Titolo e Trattino */
+.title-group h1 {
+    font-size: 3.5rem;
+    font-weight: 200;
+    text-transform: lowercase;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.mini-divider {
+    width: 60px;
+    height: 4px;
+    background: #7C3AED;
+    margin: 0 auto 40px auto;
+    border-radius: 10px;
+}
+
+/* Testo giustificato e arioso */
+.philosophy-content p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #2d2d2d;
+    margin-bottom: 20px;
+    text-align: justify;
+    font-weight: 300;
+}
+
+/* Bottone Torna alla Home */
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    text-decoration: none;
+    color: #7C3AED;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    transform: translateX(-5px);
+    opacity: 0.7;
+}
+
+/* Responsive per cellulari */
+@media (max-width: 600px) {
+    .glass-container { padding: 30px 20px; border-radius: 30px; }
+    .title-group h1 { font-size: 2.5rem; }
+    .back-button { top: 15px; left: 20px; }
+}

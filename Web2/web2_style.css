@@ -1,0 +1,346 @@
+/* --- RESET E BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #F5F3FF 0%, #E0E7FF 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* --- LA LUCE FILOSOFICA (L'anima del sito) --- */
+.bottom-glow {
+    position: fixed;
+    /* Spostata più in basso per contenere l'altezza visibile */
+    bottom: -650px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150vw; /* Leggermente meno larga per non disperdere troppo */
+    height: 1000px;
+   
+    /* Gradiente con opacità ridotta: 0.6 per il centro, 0.2 per l'alone */
+    background:
+        radial-gradient(circle at center, rgba(75, 0, 130, 0.5) 0%, transparent 30%),
+        radial-gradient(circle at center, rgba(75, 0, 130, 0.2) 0%, rgba(124, 58, 237, 0.05) 40%, transparent 70%);
+   
+    z-index: 2;
+    pointer-events: none;
+    filter: blur(80px); /* Blur bilanciato per non far "volare" troppo il colore */
+   
+    /* Animazione a 7s con escursione ridotta */
+    animation: respiroContenuto 7s ease-in-out infinite alternate;
+}
+@keyframes respiroContenuto {
+    0% {
+        opacity: 0.2;
+        /* Parte molto schiacciata verso il fondo */
+        transform: translateX(-50%) scale(0.9) translateY(40px);
+    }
+    100% {
+        opacity: 0.7; /* Meno intensa del precedente 0.9 */
+        /* Sale pochissimo e si espande meno (max 1.05 invece di 1.1) */
+        transform: translateX(-50%) scale(1.05) translateY(0px);
+    }
+}
+.wind-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.puff {
+    position: absolute;
+    border-radius: 50%;
+    /* Sfocatura leggermente ridotta per renderle più "solide" */
+    filter: blur(35px);
+    /* Opacità aumentata per renderle più percepibili */
+    opacity: 0.55;
+}
+/* --- CONFIGURAZIONE DEGLI 8 SOFFI --- */
+/* Nuvolette che vanno a DESTRA */
+.p1 { width: 220px; height: 110px; background: rgba(124, 58, 237, 0.4); top: 10%; left: -300px; animation: ventoDestra 14s linear infinite; }
+.p3 { width: 180px; height: 90px;  background: rgba(139, 92, 246, 0.35); top: 75%; left: -300px; animation: ventoDestra 18s linear infinite; animation-delay: 2s; }
+.p5 { width: 250px; height: 120px; background: rgba(196, 181, 253, 0.45); top: 60%; left: -300px; animation: ventoDestra 12s linear infinite; animation-delay: 4s; }
+.p7 { width: 150px; height: 75px;  background: rgba(124, 58, 237, 0.3); top: 40%; left: -300px; animation: ventoDestra 20s linear infinite; animation-delay: 1s; }
+/* Nuvolette che vanno a SINISTRA */
+.p2 { width: 200px; height: 100px; background: rgba(59, 130, 246, 0.3); top: 45%; right: -300px; animation: ventoSinistra 16s linear infinite; }
+.p4 { width: 280px; height: 140px; background: rgba(30, 64, 175, 0.2); top: 25%; right: -300px; animation: ventoSinistra 22s linear infinite; animation-delay: 3s; }
+.p6 { width: 190px; height: 95px;  background: rgba(59, 130, 246, 0.25); top: 85%; right: -300px; animation: ventoSinistra 19s linear infinite; animation-delay: 5s; }
+.p8 { width: 210px; height: 105px; background: rgba(139, 92, 246, 0.3); top: 15%; right: -300px; animation: ventoSinistra 25s linear infinite; animation-delay: 7s; }
+@keyframes ventoDestra {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 600px)); }
+}
+@keyframes ventoSinistra {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-100vw - 600px)); }
+}
+/* --- CONTENUTI --- */
+header {
+    text-align: center;
+    padding: 80px 20px 40px 20px; /* Spazio extra in alto per non tagliare il titolo */
+}
+header h1 {
+    font-size: 4.5rem;
+    font-weight: 200;
+    text-transform: lowercase;
+    letter-spacing: -1px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 25px;
+}
+/* IL TRATTINO */
+header h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #7C3AED, transparent);
+    border-radius: 10px;
+}
+.introduzione {
+    max-width: 800px; /* Impedisce al testo di allungarsi troppo, migliorando la leggibilità */
+    margin: 0 auto 60px auto; /* Centra il blocco e dà spazio verso le card */
+    padding: 0 20px;
+    text-align: center;
+}
+.introduzione p {
+    font-size: 1.25rem;
+    line-height: 1.8; /* Aumenta lo spazio tra le righe per un effetto più filosofico/rilassato */
+    color: #4a4a4a; /* Grigio scuro per non contrastare troppo col nero del titolo */
+    font-style: italic; /* Opzionale: dà un tocco più riflessivo */
+    font-weight: 300;
+}
+/* Responsive: stringiamo il testo su schermi piccoli */
+@media (max-width: 768px) {
+    .introduzione p {
+        font-size: 1.1rem;
+    }
+}
+.container-centrale {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 100px;
+    position: relative;
+    z-index: 2; /* Sopra la luce */
+}
+.grid-quadrata {
+    display: grid;
+    grid-template-columns: repeat(2, 380px);
+    gap: 30px;
+}
+.layout-verticale {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra tutto sull'asse X */
+    gap: 40px; /* Spazio tra la griglia sopra e la card sotto */
+}
+.card-centrale-extra {
+    width: 380px; /* Stessa larghezza delle altre */
+    display: flex;
+    justify-content: center;
+}
+/* --- CARD --- */
+.card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+}
+.card:hover { transform: scale(1.05); }
+.card img { width: 100%; height: 230px; object-fit: cover; }
+.card-text { padding: 20px; text-align: center; font-weight: bold; }
+.card-link {
+    text-decoration: none; /* Rimuove la sottolineatura blu */
+    color: inherit;         /* Mantiene il colore del testo nero */
+    display: block;         /* Rende tutto il blocco cliccabile */
+}
+/* --- OVERLAY MATRIX --- */
+.overlay-glitch {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: none; /* Nascosto di default */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Contenitore Pop-up */
+.popup-glitch {
+    background: #000;
+    color: #0f0; /* Verde matrix/errore */
+    padding: 40px;
+    border: 2px solid #0f0;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Animazione Glitch sul Titolo */
+.popup-glitch h2 {
+    font-size: 2rem;
+    position: relative;
+    animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+.popup-glitch h2::before, .popup-glitch h2::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.popup-glitch h2::before {
+    left: 2px; text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.popup-glitch h2::after {
+    left: -2px; text-shadow: -2px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 20px, 0); }
+    20% { clip: rect(80px, 9999px, 90px, 0); }
+    /* ... aggiungi step intermedi per più "scatti" ... */
+    100% { clip: rect(40px, 9999px, 50px, 0); }
+}
+
+@keyframes glitch-skew {
+    0% { transform: skew(0deg); }
+    20% { transform: skew(5deg); }
+    40% { transform: skew(-5deg); }
+    100% { transform: skew(0deg); }
+}
+.glitch-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-glitch {
+    background: transparent;
+    border: 1px solid #0f0; /* Verde neon */
+    color: #0f0;
+    padding: 12px 30px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+/* Effetto quando passi sopra i tasti */
+.btn-glitch:hover {
+    background: #0f0;
+    color: #000;
+    box-shadow: 0 0 15px #0f0;
+    transform: scale(1.1) rotate(-1deg);
+}
+
+/* Colore diverso per il tasto NO (opzionale, per farlo sembrare un errore) */
+.btn-glitch.cancel {
+    border-color: #ff00c1; /* Rosa/Fucsia glitch */
+    color: #ff00c1;
+}
+
+.btn-glitch.cancel:hover {
+    background: #ff00c1;
+    color: #fff;
+    box-shadow: 0 0 15px #ff00c1;
+}
+.popup-glitch h2 {
+    font-size: 2.5rem;
+    position: relative;
+    color: #0f0;
+    /* L'animazione dura 6 secondi in totale */
+    animation: glitch-vibration 6s infinite;
+}
+/* I due "cloni" del testo per l'effetto rosso/blu */
+.popup-glitch h2::before, 
+.popup-glitch h2::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    display: none; /* Li mostriamo solo durante il glitch */
+}
+/* Animazione dello scuotimento e comparsa cloni */
+@keyframes glitch-vibration {
+    /* Dal 0% all'85% (circa 5 secondi): TUTTO FERMO */
+    0%, 85% { 
+        transform: none; 
+        text-shadow: none; 
+    }
+    /* Dall'86% al 100% (1 secondo): DELIRIO */
+    86% { 
+        transform: translate(-2px, 2px);
+        text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9;
+    }
+    88% { 
+        transform: translate(2px, -2px);
+        text-shadow: -2px 0 #ff00c1, 2px 0 #00fff9;
+    }
+    90% { 
+        transform: translate(-3px, 0px);
+        clip-path: inset(10% 0 40% 0); /* Taglia il testo orizzontalmente */
+    }
+    92% { 
+        transform: translate(3px, 1px);
+        clip-path: inset(50% 0 10% 0);
+    }
+    94% { 
+        transform: translate(-1px, -3px);
+        text-shadow: 5px 0 #ff00c1, -5px 0 #00fff9;
+        clip-path: none;
+    }
+    96% { 
+        transform: scaleY(1.2) skewX(10deg);
+    }
+    98% { 
+        transform: scaleY(0.8) decode(10deg);
+    }
+    100% { 
+        transform: none;
+        text-shadow: none;
+    }
+}
+/* Glitch anche per il riquadro del popup */
+.popup-glitch {
+    background: #000;
+    color: #0f0;
+    padding: 40px;
+    border: 2px solid #0f0;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    position: relative;
+    /* Anche il bordo e il box "saltano" ogni 6 secondi */
+    animation: box-shake 6s infinite;
+}
+@keyframes box-shake {
+    0%, 85% { border-color: #0f0; box-shadow: 0 0 10px rgba(0,255,0,0.2); }
+    86%, 95% { 
+        border-color: #ff00c1; 
+        box-shadow: -5px 0 #ff00c1, 5px 0 #00fff9;
+        transform: translate(1px, 1px);
+    }
+    100% { border-color: #0f0; }
+}
